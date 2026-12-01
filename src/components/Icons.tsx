@@ -49,3 +49,9 @@ export const IconShield = (p: SVGProps<SVGSVGElement>) => (
 export const IconChat = (p: SVGProps<SVGSVGElement>) => (
   <svg {...base(p)}><path d="M4.5 19.5 5.6 16A7.5 7.5 0 1 1 8.4 18.6l-3.9.9Z" /></svg>
 );
+export const IconHome = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base(p)}><path d="M3.5 10.5 12 4l8.5 6.5V20h-5.5v-5.5h-6V20H3.5z" /></svg>
+);
+export const IconGrid = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base(p)}><rect x="4" y="4" width="6.5" height="6.5" rx="0.5" /><rect x="13.5" y="4" width="6.5" height="6.5" rx="0.5" /><rect x="4" y="13.5" width="6.5" height="6.5" rx="0.5" /><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="0.5" /></svg>
+);

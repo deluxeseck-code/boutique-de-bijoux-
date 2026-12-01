@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { gsap, ScrollTrigger, prefersReducedMotion } from '../motion/smooth';
 
-const WORDS = ['Colliers', 'Bagues', 'Bracelets', 'Boucles d’oreilles', 'Parures', 'Écrin offert', 'Livraison au Sénégal'];
+const WORDS = ['Colliers', 'Montres', 'Bagues', 'Bracelets', 'Boucles d’oreilles', 'Parures', 'Écrin offert'];
 
 /** Bandeau typographique : défile en continu et change de sens avec le défilement. */
 export function Marquee() {

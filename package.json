@@ -6,11 +6,12 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "render:watches": "esbuild scripts/render-watches.tsx --bundle --platform=node --format=esm --jsx=automatic --packages=external --outfile=node_modules/.cache/render-watches.mjs --log-level=warning && node node_modules/.cache/render-watches.mjs"
   },
   "dependencies": {
-    "@fontsource/cormorant-garamond": "^5.1.0",
-    "@fontsource/manrope": "^5.1.0",
+    "@fontsource-variable/bodoni-moda": "^5.1.0",
+    "@fontsource-variable/jost": "^5.1.0",
     "gsap": "^3.12.5",
     "lenis": "^1.1.13",
     "react": "^18.3.1",

@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { defaultOptions, useShop } from '../context/ShopContext';
 import { brand, formatPrice } from '../data/brand';
-import { products } from '../data/products';
+import { productImage, products } from '../data/products';
 import { useNavigate } from '../hooks/useNavigate';
 import { IconChat, IconClose, IconMinus, IconPlus } from './Icons';
 import { inertProps } from './inert';
@@ -100,7 +100,7 @@ export function CartDrawer() {
                     </span>
                   </button>
                   {!p.variants?.some((v) => v.name === 'Taille') && (
-                    <button className="icon-btn icon-btn--ring" onClick={() => add(p.id, defaultOptions(p))} aria-label={`Ajouter ${p.name}`}>
+                    <button className="icon-btn icon-btn--ring" onClick={(e) => add(p.id, defaultOptions(p), 1, e.currentTarget.parentElement?.querySelector('img'))} aria-label={`Ajouter ${p.name}`}>
                       <IconPlus />
                     </button>
                   )}
@@ -131,7 +131,7 @@ export function CartDrawer() {
                 {lines.map((l) => (
                   <li key={l.key} className="cart-line">
                     <button className="cart-line__img" onClick={() => openProduct(l.productId)} aria-label={`Voir ${l.product.name}`}>
-                      <img src={l.product.images[0]} alt="" />
+                      <img src={productImage(l.product, l.options)} alt="" />
                     </button>
                     <div className="cart-line__info">
                       <div className="cart-line__top">

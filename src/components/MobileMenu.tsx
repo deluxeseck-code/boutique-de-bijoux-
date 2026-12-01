@@ -1,10 +1,10 @@
 import type { CSSProperties } from 'react';
 import { useShop } from '../context/ShopContext';
 import { useNavigate } from '../hooks/useNavigate';
-import { categories } from '../data/products';
+import { categories, products } from '../data/products';
 import { brand } from '../data/brand';
 import { NAV } from './Header';
-import { IconArrow, IconClose } from './Icons';
+import { IconArrow, IconChat, IconClose } from './Icons';
 import { Logo } from './Logo';
 import { inertProps } from './inert';
 
@@ -23,29 +23,38 @@ export function MobileMenu() {
             <IconClose />
           </button>
         </div>
+
+        <p className="eyebrow menu__eyebrow">Nos univers</p>
+        <ul className="menu__cats">
+          {categories.map((c, i) => (
+            <li key={c.id} style={{ '--i': i } as CSSProperties}>
+              <button onClick={() => (c.id === 'montres' ? navigate('montres') : navigate('boutique', c.id))}>
+                <span className="menu__thumb">
+                  <img src={c.id === 'montres' ? '/images/montres/signature-detail.svg' : c.image} alt="" loading="lazy" />
+                </span>
+                <span className="menu__cat-name">
+                  {c.name}
+                  {c.id === 'montres' && <em className="menu__badge">Nouveau</em>}
+                </span>
+                <span className="menu__count">{products.filter((p) => p.category === c.id).length}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+
         <nav className="menu__nav">
-          {NAV.map((item, i) => (
-            <button key={item.target} className="menu__link" style={{ '--i': i } as CSSProperties} onClick={() => navigate(item.target)}>
+          {[...NAV.filter((n) => n.target !== 'montres'), { label: 'Meilleures ventes', target: 'best-sellers' as const }].map((item, i) => (
+            <button key={item.target} className="menu__link" style={{ '--i': i + categories.length } as CSSProperties} onClick={() => navigate(item.target)}>
               <span>{item.label}</span>
               <IconArrow />
             </button>
           ))}
         </nav>
-        <div className="menu__cats">
-          <p className="eyebrow">Par catégorie</p>
-          <ul>
-            {categories.map((c) => (
-              <li key={c.id}>
-                <button onClick={() => navigate('boutique', c.id)}>
-                  <img src={c.image} alt="" loading="lazy" />
-                  <span>{c.name}</span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
+
         <div className="menu__foot">
-          <p>Commande & conseil sur WhatsApp</p>
+          <p>
+            <IconChat width={16} height={16} /> Commande & conseil sur WhatsApp
+          </p>
           <p className="menu__muted">{brand.hours}</p>
         </div>
       </aside>

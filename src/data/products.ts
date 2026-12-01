@@ -5,7 +5,9 @@
  * Photographies : Unsplash (licence libre), à remplacer par les photos de la boutique.
  */
 
-export type CategoryId = 'colliers' | 'bagues' | 'bracelets' | 'boucles' | 'parures';
+import { goreeImage, signatureImage, watchFile } from './watches';
+
+export type CategoryId = 'colliers' | 'bagues' | 'bracelets' | 'boucles' | 'montres' | 'parures';
 
 export interface Category {
   id: CategoryId;
@@ -29,6 +31,8 @@ export interface Product {
   /** Position de recadrage CSS pour l'image principale. */
   focus?: string;
   variants?: Variant[];
+  /** Visuel correspondant aux options choisies (montres configurables). */
+  variantImage?: (opts: Record<string, string>) => string;
   isNew?: boolean;
   bestSeller?: boolean;
   short: string;
@@ -42,7 +46,8 @@ export const categories: Category[] = [
   { id: 'colliers', name: 'Colliers', caption: 'Chaînes fines & pendentifs', image: img('col-colliers') },
   { id: 'bagues', name: 'Bagues', caption: 'Joncs, pierres & solitaires', image: img('col-bagues') },
   { id: 'bracelets', name: 'Bracelets', caption: 'Gourmettes & joncs', image: img('col-bracelets') },
-  { id: 'boucles', name: "Boucles d'oreilles", caption: 'Créoles & pendantes', image: img('col-boucles') },
+  { id: 'boucles', name: "Boucles d'oreilles", caption: 'Créoles & pendantes', image: img('portrait-creoles') },
+  { id: 'montres', name: 'Montres', caption: 'Montres fines pour femmes', image: img('montre-main') },
   { id: 'parures', name: 'Parures', caption: 'Ensembles de cérémonie', image: img('col-parures') },
 ];
 
@@ -51,6 +56,8 @@ export const categoryName = (id: CategoryId) => categories.find((c) => c.id === 
 const FINISH: Variant = { name: 'Finition', options: ['Doré', 'Or rose'] };
 const RING_SIZE: Variant = { name: 'Taille', options: ['50', '52', '54', '56', '58'] };
 const STEEL = 'Acier inoxydable 316L, doré à l’or fin 18 carats';
+const WATCH = 'Mouvement quartz japonais, verre minéral';
+const WATCH_BOX = 'Livrée dans son écrin, garantie 1 an';
 const CARE = 'Résiste à l’eau et ne noircit pas';
 const GIFT = 'Livré dans son écrin BALLY GLAMOUR';
 
@@ -277,6 +284,88 @@ export const products: Product[] = [
       'Cinq joncs martelés et ciselés, présentés en coffret : à offrir, ou à porter tous ensemble pour un poignet signature.',
     details: [STEEL, 'Diamètre : 6,2 cm', 'Coffret cadeau inclus'],
   },
+  {
+    id: 'montre-signature',
+    name: 'Montre Signature Almadies',
+    category: 'montres',
+    price: 39000,
+    images: [watchFile('signature-champagne-milanaise'), watchFile('signature-detail')],
+    variants: [
+      { name: 'Cadran', options: ['Champagne', 'Nacre', 'Noir', 'Émeraude'] },
+      { name: 'Bracelet', options: ['Maille milanaise', 'Cuir caramel', 'Cuir noir'] },
+    ],
+    variantImage: signatureImage,
+    isNew: true,
+    bestSeller: true,
+    short: 'Cadran soleillé 36 mm, à composer',
+    description:
+      'Notre montre signature : un boîtier doré poli, un cadran soleillé qui accroche la lumière et des index appliqués. Choisissez votre cadran et votre bracelet.',
+    details: ['Boîtier acier doré à l’or fin, 36 mm', WATCH, 'Étanche 3 ATM', WATCH_BOX],
+  },
+  {
+    id: 'montre-goree',
+    name: 'Montre Gorée Rectangle',
+    category: 'montres',
+    price: 42000,
+    images: [watchFile('goree-cuir-noir'), watchFile('goree-detail')],
+    variants: [{ name: 'Bracelet', options: ['Cuir noir', 'Cuir caramel'] }],
+    variantImage: goreeImage,
+    isNew: true,
+    short: 'Boîtier rectangulaire Art déco, cabochon bleu',
+    description:
+      'Un boîtier rectangulaire aux lignes Art déco, un cadran noir profond et une couronne ornée d’un cabochon bleu nuit. L’élégance intemporelle, au poignet.',
+    details: ['Boîtier acier doré, 22 × 28 mm', WATCH, 'Bracelet cuir véritable', WATCH_BOX],
+  },
+  {
+    id: 'montre-saly',
+    name: 'Montre-bijou Saly',
+    category: 'montres',
+    price: 35000,
+    images: [watchFile('saly'), watchFile('saly-detail')],
+    short: 'Jonc doré, cadran nacré et strass',
+    description:
+      'Une montre qui se porte comme un bracelet : un jonc fin et rigide, un petit cadran en nacre irisée et des index en strass.',
+    details: ['Boîtier acier doré, 26 mm', 'Cadran en nacre', WATCH, WATCH_BOX],
+  },
+  {
+    id: 'montre-teranga',
+    name: 'Montre Teranga Strass',
+    category: 'montres',
+    price: 49000,
+    images: [watchFile('teranga'), watchFile('teranga-detail')],
+    bestSeller: true,
+    short: 'Bracelet maillons, index en strass',
+    description:
+      'Bracelet à maillons dorés et index sertis de strass : la montre des cérémonies, qui brille autant que vos bijoux.',
+    details: ['Boîtier acier doré, 36 mm', 'Index en strass', WATCH, WATCH_BOX],
+  },
+  {
+    id: 'montre-ngor',
+    name: 'Montre Ngor Émeraude',
+    category: 'montres',
+    price: 45000,
+    images: [watchFile('ngor'), watchFile('ngor-detail')],
+    isNew: true,
+    short: 'Cadran vert émeraude, maille milanaise',
+    description:
+      'Un cadran vert émeraude soleillé sur une maille milanaise dorée et souple : une couleur rare, pour une montre qui ne passe pas inaperçue.',
+    details: ['Boîtier acier doré, 36 mm', WATCH, 'Maille milanaise ajustable', WATCH_BOX],
+  },
+  {
+    id: 'montre-saint-louis',
+    name: 'Montre Saint-Louis Rose',
+    category: 'montres',
+    price: 29000,
+    compareAt: 34000,
+    images: [watchFile('saint-louis'), watchFile('saint-louis-detail')],
+    short: 'Petit cadran rose poudré, cuir caramel',
+    description:
+      'Un petit cadran rose poudré, un bracelet en cuir caramel : une montre douce et féminine, parfaite au quotidien.',
+    details: ['Boîtier acier doré, 28 mm', WATCH, 'Bracelet cuir véritable', WATCH_BOX],
+  },
 ];
 
 export const bestSellers = products.filter((p) => p.bestSeller);
+
+/** Image principale d'un produit, en tenant compte des options choisies. */
+export const productImage = (p: Product, opts?: Record<string, string>) => (opts && p.variantImage ? p.variantImage(opts) : p.images[0]);

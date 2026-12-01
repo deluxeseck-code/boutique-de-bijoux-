@@ -2,7 +2,7 @@ import { useShop, scrollToId } from '../context/ShopContext';
 import { scrollToTarget } from '../motion/smooth';
 import type { CategoryId } from '../data/products';
 
-export type NavTarget = 'collections' | 'nouveautes' | 'boutique' | 'best-sellers' | 'maison' | 'newsletter' | 'top';
+export type NavTarget = 'collections' | 'nouveautes' | 'boutique' | 'best-sellers' | 'montres' | 'maison' | 'newsletter' | 'top';
 
 /** Navigation interne : ferme les panneaux, applique le filtre éventuel puis fait défiler. */
 export function useNavigate() {

@@ -10,8 +10,8 @@ const CHAPTERS = [
     kicker: 'Chapitre I',
     title: 'La sélection',
     text: `Au Sénégal, l’or accompagne chaque grand moment : un mariage, un baptême, une Tabaski. ${brand.name} est née de cette tradition, et du désir de la porter au quotidien, avec légèreté.`,
-    image: '/images/editorial-femme.jpg',
-    alt: 'Femme en chemise blanche portant un fin collier doré',
+    image: '/images/portrait-motif.jpg',
+    alt: 'Portrait d’une femme en chemisier imprimé, chaîne au cou',
   },
   {
     kicker: 'Chapitre II',
@@ -83,7 +83,7 @@ export function Chapters() {
         <div className="chapters__list">
           {CHAPTERS.map((c, i) => (
             <article key={c.title} className={`chapter ${i === active ? 'is-active' : ''}`}>
-              <img className="chapter__mobile-img" src={c.image} alt={c.alt} loading="lazy" />
+              <img className="chapter__mobile-img" src={c.image.replace('.jpg', '-sm.jpg')} alt={c.alt} loading="lazy" />
               <p className="chapter__kicker">{c.kicker}</p>
               <h3>{c.title}</h3>
               <p>{c.text}</p>
