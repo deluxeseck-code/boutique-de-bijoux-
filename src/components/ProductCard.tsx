@@ -22,7 +22,7 @@ export function ProductCard({ product, priority = false }: { product: Product; p
   return (
     <article className="product-card">
       <div className="product-card__media">
-        <button className="product-card__open" onClick={() => openProduct(product.id)} aria-label={`Voir ${product.name}`}>
+        <button className="product-card__open" data-cursor="Voir" onClick={() => openProduct(product.id)} aria-label={`Voir ${product.name}`}>
           <img
             className="product-card__img"
             src={product.images[0]}

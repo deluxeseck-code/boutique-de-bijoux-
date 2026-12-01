@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useState, type ReactNode } from 'react';
 import { products, type CategoryId, type Product } from '../data/products';
+import { lockScroll, scrollToTarget } from '../motion/smooth';
 
 export interface CartLine {
   key: string;
@@ -94,6 +95,7 @@ export function ShopProvider({ children }: { children: ReactNode }) {
   const locked = panel !== null || activeId !== null;
   useEffect(() => {
     document.documentElement.classList.toggle('is-locked', locked);
+    lockScroll(locked);
   }, [locked]);
 
   // Touche Échap : ferme la couche la plus haute.
@@ -148,8 +150,6 @@ export const defaultOptions = (p: Product) =>
   Object.fromEntries((p.variants ?? []).map((v) => [v.name, v.options[0]])) as Record<string, string>;
 
 export const scrollToId = (id: string) => {
-  const el = document.getElementById(id);
-  if (!el) return;
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  const header = window.innerWidth >= 1024 ? 76 : 64;
+  scrollToTarget(`#${id}`, id === 'collections-rail' ? 0 : -header + 1);
 };

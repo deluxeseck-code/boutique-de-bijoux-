@@ -63,7 +63,7 @@ export function CartDrawer() {
         </div>
 
         {step === 'done' ? (
-          <div className="drawer__body drawer__done">
+          <div className="drawer__body drawer__done" data-lenis-prevent>
             <p className="eyebrow">Merci pour votre confiance</p>
             <p className="drawer__done-lead">
               Votre commande est envoyée à {brand.shortName} sur WhatsApp. La boutique confirme la disponibilité et vous
@@ -86,7 +86,7 @@ export function CartDrawer() {
             </button>
           </div>
         ) : lines.length === 0 ? (
-          <div className="drawer__body drawer__empty">
+          <div className="drawer__body drawer__empty" data-lenis-prevent>
             <p className="drawer__empty-title">Votre panier est vide.</p>
             <p>Laissez-vous tenter par nos pièces les plus aimées.</p>
             <ul className="mini-list">
@@ -113,7 +113,7 @@ export function CartDrawer() {
           </div>
         ) : (
           <>
-            <div className="drawer__body">
+            <div className="drawer__body" data-lenis-prevent>
               <div className="ship-meter">
                 <p>
                   {free ? (

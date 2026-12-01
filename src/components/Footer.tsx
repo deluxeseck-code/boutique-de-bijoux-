@@ -78,6 +78,9 @@ export function Footer({ onInfo }: { onInfo: (t: InfoTopic) => void }) {
           <p className="footer__demo">Maquette de démonstration · Photos Unsplash, remplaçables par les visuels de la boutique</p>
         </div>
       </div>
+      <div className="footer__wordmark" aria-hidden="true">
+        <span>Bally</span> <em>Glamour</em>
+      </div>
     </footer>
   );
 }

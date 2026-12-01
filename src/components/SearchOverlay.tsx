@@ -32,7 +32,7 @@ export function SearchOverlay() {
   return (
     <div className={`layer search ${open ? 'is-open' : ''}`} aria-hidden={!open}>
       <div className="layer__scrim" onClick={() => openPanel(null)} />
-      <div className="search__panel" role="dialog" aria-modal="true" aria-label="Recherche" {...inertProps(open)}>
+      <div className="search__panel" data-lenis-prevent role="dialog" aria-modal="true" aria-label="Recherche" {...inertProps(open)}>
         <div className="container">
           <div className="search__bar">
             <IconSearch width={22} height={22} />

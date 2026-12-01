@@ -16,7 +16,7 @@ export function MobileMenu() {
   return (
     <div className={`layer menu ${open ? 'is-open' : ''}`} aria-hidden={!open}>
       <div className="layer__scrim" onClick={() => openPanel(null)} />
-      <aside className="menu__panel" role="dialog" aria-modal="true" aria-label="Menu" {...inertProps(open)}>
+      <aside className="menu__panel" data-lenis-prevent role="dialog" aria-modal="true" aria-label="Menu" {...inertProps(open)}>
         <div className="menu__head">
           <Logo compact />
           <button className="icon-btn" onClick={() => openPanel(null)} aria-label="Fermer le menu">

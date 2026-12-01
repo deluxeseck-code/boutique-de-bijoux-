@@ -1,4 +1,5 @@
 import { useShop, scrollToId } from '../context/ShopContext';
+import { scrollToTarget } from '../motion/smooth';
 import type { CategoryId } from '../data/products';
 
 export type NavTarget = 'collections' | 'nouveautes' | 'boutique' | 'best-sellers' | 'maison' | 'newsletter' | 'top';
@@ -21,7 +22,7 @@ export function useNavigate() {
     }
     // Laisse le temps au verrou de défilement de se lever.
     window.setTimeout(() => {
-      if (id === 'top') window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (id === 'top') scrollToTarget('top');
       else scrollToId(id);
     }, 40);
   };

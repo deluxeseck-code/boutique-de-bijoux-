@@ -106,6 +106,7 @@ export function InfoDialog({ topic, onClose }: { topic: InfoTopic | null; onClos
     <dialog
       ref={ref}
       className="info-dialog"
+      data-lenis-prevent
       onClose={onClose}
       onClick={(e) => {
         if (e.target === ref.current) onClose();

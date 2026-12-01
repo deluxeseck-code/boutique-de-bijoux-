@@ -1,11 +1,17 @@
 import { useState } from 'react';
 import { ShopProvider } from './context/ShopContext';
+import { useMotion } from './hooks/useMotion';
+import { Preloader } from './components/Preloader';
+import { Cursor } from './components/Cursor';
 import { Header } from './components/Header';
 import { MobileMenu } from './components/MobileMenu';
 import { Hero } from './components/Hero';
-import { Collections } from './components/Collections';
+import { Manifesto } from './components/Manifesto';
+import { CollectionsRail } from './components/CollectionsRail';
+import { Marquee } from './components/Marquee';
 import { Shop } from './components/Shop';
-import { Editorial } from './components/Editorial';
+import { Spotlight } from './components/Spotlight';
+import { Chapters } from './components/Chapters';
 import { BestSellers } from './components/BestSellers';
 import { Newsletter } from './components/Newsletter';
 import { Footer } from './components/Footer';
@@ -17,17 +23,22 @@ import { InfoDialog, type InfoTopic } from './components/InfoDialog';
 
 export default function App() {
   const [info, setInfo] = useState<InfoTopic | null>(null);
+  useMotion();
   return (
     <ShopProvider>
-      <a className="skip-link" href="#collections">
-        Aller au contenu
+      <Preloader />
+      <a className="skip-link" href="#boutique">
+        Aller à la boutique
       </a>
       <Header />
       <main>
         <Hero />
-        <Collections />
+        <Manifesto />
+        <CollectionsRail />
+        <Marquee />
         <Shop />
-        <Editorial />
+        <Spotlight />
+        <Chapters />
         <BestSellers />
         <Newsletter />
       </main>
@@ -38,6 +49,8 @@ export default function App() {
       <ProductModal />
       <Toast />
       <InfoDialog topic={info} onClose={() => setInfo(null)} />
+      <Cursor />
+      <div className="grain" aria-hidden="true" />
     </ShopProvider>
   );
 }

@@ -108,7 +108,7 @@ export function ProductModal() {
         <button className="icon-btn pdp__close" onClick={() => openProduct(null)} aria-label="Fermer la fiche produit">
           <IconClose />
         </button>
-        <div className="pdp__scroll" ref={scroller}>
+        <div className="pdp__scroll" ref={scroller} data-lenis-prevent>
           <div className="pdp__grid">
             <Gallery key={p.id} product={p} />
 

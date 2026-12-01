@@ -26,7 +26,7 @@ export function BestSellers() {
 
         <div className="bestsellers__layout">
           <Reveal variant="mask" className="feature">
-            <button className="feature__media" onClick={() => openProduct(feature.id)} aria-label={`Voir ${feature.name}`}>
+            <button className="feature__media" data-cursor="Voir" onClick={() => openProduct(feature.id)} aria-label={`Voir ${feature.name}`}>
               <img src={feature.images[0]} alt={feature.name} loading="lazy" style={feature.focus ? { objectPosition: feature.focus } : undefined} />
             </button>
             <div className="feature__body">
